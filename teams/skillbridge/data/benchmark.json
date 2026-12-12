@@ -1,0 +1,181 @@
+{
+  "cv_benchmark": [
+    {
+      "id": "cv01",
+      "text": "Built the monthly cash-flow forecast in Python using ARIMA and Prophet; replaced a manual Excel process. Automated vendor payment reconciliation with pandas scripts.",
+      "expected_skills": ["Python", "Time-series forecasting", "Excel"]
+    },
+    {
+      "id": "cv02",
+      "text": "Built the order ingestion service handling 2 million events per day with Kafka. Set up nightly ETL jobs from the POS database into the warehouse using Airflow. Proficient in Java, Spring Boot, PostgreSQL.",
+      "expected_skills": ["ETL", "Retail operations", "Airflow", "Java", "SQL"]
+    },
+    {
+      "id": "cv03",
+      "text": "Redesigned the help-centre pages in Figma; ticket volume for returns dropped after launch. Built a small React app for the support team to look up order status. Google UX Design Certificate.",
+      "expected_skills": ["Figma", "User research", "Customer support", "React"]
+    },
+    {
+      "id": "cv04",
+      "text": "Led the festive-season stock planning for 12 stores for five years. Ran the pilot for shelf-level replenishment rules. Skills: Inventory management, Vendor negotiation.",
+      "expected_skills": ["Inventory planning", "Retail operations", "Stakeholder management"]
+    },
+    {
+      "id": "cv05",
+      "text": "Built the customer-facing store locator and loyalty pages using ReactJS, TypeScript, and Tailwind.",
+      "expected_skills": ["React", "TypeScript", "Tailwind CSS"]
+    },
+    {
+      "id": "cv06",
+      "text": "Built campaign performance dashboards in Looker Studio and wrote the SQL behind them. Ran A/B tests on email subject lines. Google Analytics certified.",
+      "expected_skills": ["Data visualisation", "SQL", "A/B testing", "Analytics & marketing"]
+    },
+    {
+      "id": "cv07",
+      "text": "Owns the weekly sales reporting pack in Power BI and SQL. Built a store-clustering model with scikit-learn and Python.",
+      "expected_skills": ["Data visualisation", "SQL", "Python", "Machine learning"]
+    },
+    {
+      "id": "cv08",
+      "text": "Organised the internal hackathon and managed its project tracking in Jira. Wrote the onboarding handbook. Certified Scrum Master.",
+      "expected_skills": ["Agile delivery", "Stakeholder management", "HR & onboarding"]
+    },
+    {
+      "id": "cv09",
+      "text": "Developed React.js executive analytics dashboards with Recharts and TypeScript for regional store managers.",
+      "expected_skills": ["React", "Data visualisation", "TypeScript"]
+    },
+    {
+      "id": "cv10",
+      "text": "Designed automated data pipeline in Apache Airflow extracting POS database transactions into PostgreSQL.",
+      "expected_skills": ["ETL", "Airflow", "Retail operations", "SQL"]
+    },
+    {
+      "id": "cv11",
+      "text": "Conducted usability testing and wireframing in Figma for mobile checkout redesign.",
+      "expected_skills": ["User research", "Figma"]
+    },
+    {
+      "id": "cv12",
+      "text": "Created demand forecasting models using Prophet and Python pandas for seasonal inventory replenishment.",
+      "expected_skills": ["Time-series forecasting", "Python", "Inventory planning"]
+    },
+    {
+      "id": "cv13",
+      "text": "Managed agile sprint planning in Jira across cross-functional engineering and merchandising teams.",
+      "expected_skills": ["Agile delivery", "Stakeholder management", "Retail operations"]
+    },
+    {
+      "id": "cv14",
+      "text": "Ran split testing experiments on landing pages and tracked conversion funnels in Google Analytics and SQL.",
+      "expected_skills": ["A/B testing", "Analytics & marketing", "SQL"]
+    },
+    {
+      "id": "cv15",
+      "text": "Built financial modelling templates and budgeting sheets in Excel for quarterly retail store audits.",
+      "expected_skills": ["Financial modelling", "Excel", "Retail operations"]
+    },
+    {
+      "id": "cv16",
+      "text": "Implemented REST APIs in Spring Boot and Java with PostgreSQL database migrations.",
+      "expected_skills": ["Java", "SQL"]
+    },
+    {
+      "id": "cv17",
+      "text": "Trained customer clustering machine learning models in scikit-learn and visualized cohorts in Tableau.",
+      "expected_skills": ["Machine learning", "Python", "Data visualisation"]
+    },
+    {
+      "id": "cv18",
+      "text": "Handled escalated Zendesk tickets and coordinated vendor negotiation for damaged shipments.",
+      "expected_skills": ["Customer support", "Stakeholder management"]
+    },
+    {
+      "id": "cv19",
+      "text": "Built Next.js storefront components with Tailwind CSS and ran A/B tests on checkout flows.",
+      "expected_skills": ["React", "Tailwind CSS", "A/B testing"]
+    },
+    {
+      "id": "cv20",
+      "text": "Automated daily ELT jobs from store POS systems and created Power BI stock-out alerts.",
+      "expected_skills": ["ETL", "Retail operations", "Data visualisation"]
+    }
+  ],
+  "project_benchmark": [
+    {
+      "id": "bp01",
+      "name": "Demand forecasting dashboard",
+      "roles": [
+        {"role": "Data engineer", "skills": ["ETL", "SQL", "Airflow"], "level": "intermediate", "allocation_percent": 50, "expected_top_3": ["e002", "e007"]},
+        {"role": "Forecasting specialist", "skills": ["Time-series forecasting", "Python"], "level": "intermediate", "allocation_percent": 40, "expected_top_3": ["e001", "e007"]},
+        {"role": "Frontend developer", "skills": ["React", "Data visualisation"], "level": "intermediate", "allocation_percent": 50, "expected_top_3": ["e003", "e005", "e006"]},
+        {"role": "Retail domain expert", "skills": ["Inventory planning", "Retail operations"], "level": "advanced", "allocation_percent": 20, "expected_top_3": ["e004"]}
+      ]
+    },
+    {
+      "id": "bp02",
+      "name": "Loyalty programme relaunch",
+      "roles": [
+        {"role": "Project coordinator", "skills": ["Agile delivery", "Stakeholder management"], "level": "intermediate", "allocation_percent": 30, "expected_top_3": ["e008", "e004"]},
+        {"role": "Campaign analyst", "skills": ["A/B testing", "SQL"], "level": "intermediate", "allocation_percent": 40, "expected_top_3": ["e006", "e007"]},
+        {"role": "UX designer", "skills": ["Figma", "User research"], "level": "intermediate", "allocation_percent": 40, "expected_top_3": ["e003"]}
+      ]
+    },
+    {
+      "id": "bp03",
+      "name": "Cash-flow automation",
+      "roles": [
+        {"role": "Automation analyst", "skills": ["Python", "Financial modelling"], "level": "intermediate", "allocation_percent": 30, "expected_top_3": ["e001"]}
+      ]
+    },
+    {
+      "id": "bp04",
+      "name": "Help-centre self-service portal",
+      "roles": [
+        {"role": "UI engineer", "skills": ["React", "Figma", "Customer support"], "level": "intermediate", "allocation_percent": 40, "expected_top_3": ["e003"]}
+      ]
+    },
+    {
+      "id": "bp05",
+      "name": "Festive inventory audit",
+      "roles": [
+        {"role": "Stock planner", "skills": ["Inventory planning", "Excel"], "level": "intermediate", "allocation_percent": 25, "expected_top_3": ["e004", "e001"]}
+      ]
+    },
+    {
+      "id": "bp06",
+      "name": "Marketing attribution SQL mart",
+      "roles": [
+        {"role": "Analytics lead", "skills": ["SQL", "Data visualisation", "Analytics & marketing"], "level": "intermediate", "allocation_percent": 40, "expected_top_3": ["e006", "e007"]}
+      ]
+    },
+    {
+      "id": "bp07",
+      "name": "Internal hackathon & agile ops",
+      "roles": [
+        {"role": "Delivery lead", "skills": ["Agile delivery", "HR & onboarding"], "level": "intermediate", "allocation_percent": 30, "expected_top_3": ["e008"]}
+      ]
+    },
+    {
+      "id": "bp08",
+      "name": "POS event pipeline upgrade",
+      "roles": [
+        {"role": "Pipeline engineer", "skills": ["Java", "ETL", "Airflow"], "level": "intermediate", "allocation_percent": 20, "expected_top_3": ["e002"]}
+      ]
+    },
+    {
+      "id": "bp09",
+      "name": "Store segmentation ML pilot",
+      "roles": [
+        {"role": "ML analyst", "skills": ["Machine learning", "Python", "SQL"], "level": "intermediate", "allocation_percent": 10, "expected_top_3": ["e007", "e001"]}
+      ]
+    },
+    {
+      "id": "bp10",
+      "name": "Vendor reconciliation workflow",
+      "roles": [
+        {"role": "Finance automation lead", "skills": ["Python", "Excel", "Financial modelling"], "level": "intermediate", "allocation_percent": 30, "expected_top_3": ["e001"]}
+      ]
+    }
+  ]
+}

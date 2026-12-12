@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillBridge — Human Capital Exchange</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">SB</div>
+      <div>
+        <h1>SkillBridge</h1>
+        <p class="subtitle">Evidence-backed internal talent &amp; skill gap intelligence</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="seg-control" title="Switch organization dataset">
+        <button id="mode-8" class="seg-btn active" onclick="switchDataset('official_8')">Sample Org (8)</button>
+        <button id="mode-60" class="seg-btn" onclick="switchDataset('nimbus_60')">Nimbus Scale (60)</button>
+      </div>
+      <button class="btn-ghost" onclick="resetDemo()">Reset Demo</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-tab="staffing" onclick="switchTab('staffing')">1. Project Staffing</button>
+    <button class="tab" data-tab="gaps" onclick="switchTab('gaps')">2. Org Skill Gaps</button>
+    <button class="tab" data-tab="directory" onclick="switchTab('directory')">3. Talent &amp; CV Extractor</button>
+    <button class="tab" data-tab="portal" onclick="switchTab('portal')">4. Employee Portal</button>
+    <button class="tab" data-tab="metrics" onclick="switchTab('metrics')">5. Live Metrics &amp; Ethics</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: PROJECT STAFFING -->
+    <section id="tab-staffing" class="tab-panel active">
+      <div class="card intake-card">
+        <div class="card-header-row">
+          <div>
+            <h2>Project Requirement Intake</h2>
+            <p class="muted">Describe a project in plain language or run the official Nimbus Retail demo scenario.</p>
+          </div>
+          <div class="preset-btns">
+            <button class="btn-primary" onclick="runPresetProject('p001')">Run Nimbus Retail Demo (p001)</button>
+            <button class="btn-secondary" onclick="runPresetProject('p002')">Run Loyalty Relaunch (p002)</button>
+          </div>
+        </div>
+
+        <div class="intake-grid">
+          <div class="field">
+            <label for="proj-name">Project Name</label>
+            <input id="proj-name" type="text" placeholder="e.g. Demand forecasting dashboard" />
+          </div>
+          <div class="field">
+            <label for="proj-weeks">Duration (weeks)</label>
+            <input id="proj-weeks" type="number" value="12" min="1" max="104" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="proj-desc">Plain-Language Project Description</label>
+          <textarea id="proj-desc" rows="3" placeholder="Build a dashboard that forecasts weekly demand per store and product category. Needs a data pipeline from the POS system, a forecasting model, a web frontend, and someone who knows how retail stock planning works."></textarea>
+        </div>
+        <div class="actions-row">
+          <button class="btn-primary" onclick="analyzeCustomProject()">Extract Roles &amp; Match Internal Talent</button>
+          <span class="ethics-pill">Human-in-the-loop: Suggestions only • Zero protected attributes</span>
+        </div>
+      </div>
+
+      <div id="staffing-output" class="stack"></div>
+    </section>
+
+    <!-- TAB 2: ORG SKILL GAPS -->
+    <section id="tab-gaps" class="tab-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h2>Organization-Wide Skill Gap Matrix</h2>
+            <p class="muted">Demand from planned projects compared against real, available internal capacity.</p>
+          </div>
+          <button class="btn-secondary" onclick="loadGaps()">Refresh Matrix</button>
+        </div>
+        <div id="gaps-summary" class="kpi-grid"></div>
+        <div id="gaps-table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TALENT DIRECTORY & CV EXTRACTOR -->
+    <section id="tab-directory" class="tab-panel">
+      <div class="split-2">
+        <div class="card">
+          <h2>Live CV / Work Summary Extractor</h2>
+          <p class="muted">Paste unstructured project notes or CV bullets to extract normalized skills with evidence weights.</p>
+          <div class="field">
+            <label for="cv-input">Unstructured CV / Project Summary</label>
+            <textarea id="cv-input" rows="5" placeholder="Built the monthly cash-flow forecast in Python using ARIMA and Prophet; replaced a manual Excel process. Redesigned internal ReactJS dashboards in Figma."></textarea>
+          </div>
+          <div class="actions-row">
+            <button class="btn-primary" onclick="extractCvDemo()">Extract Normalized Skills</button>
+            <button class="btn-ghost" onclick="fillSampleCv()">Load Sample Snippet</button>
+          </div>
+          <div id="cv-output" class="mt-16"></div>
+        </div>
+
+        <div class="card">
+          <h2>Add Synthetic Employee to Org</h2>
+          <p class="muted">Test real-time matching by adding an employee with hidden project skills.</p>
+          <div class="intake-grid">
+            <div class="field">
+              <label for="new-name">Name</label>
+              <input id="new-name" type="text" placeholder="e.g. Employee I" />
+            </div>
+            <div class="field">
+              <label for="new-title">Job Title</label>
+              <input id="new-title" type="text" placeholder="e.g. Operations Associate" />
+            </div>
+            <div class="field">
+              <label for="new-dept">Department</label>
+              <input id="new-dept" type="text" placeholder="e.g. Operations" />
+            </div>
+            <div class="field">
+              <label for="new-avail">Availability (%)</label>
+              <input id="new-avail" type="number" value="50" min="0" max="100" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="new-history">Project History (one per line)</label>
+            <textarea id="new-history" rows="3" placeholder="Set up nightly ETL jobs from POS database into PostgreSQL using Airflow."></textarea>
+          </div>
+          <button class="btn-primary" onclick="addEmployee()">Add &amp; Extract Profile</button>
+        </div>
+      </div>
+
+      <div class="card mt-16">
+        <div class="card-header-row">
+          <div>
+            <h2>Internal Talent Directory</h2>
+            <p class="muted">Skills are weighted: Project History (1.0) &gt; Certifications (0.85) &gt; Self-Reported (0.55).</p>
+          </div>
+          <input id="dir-search" class="search-input" type="text" placeholder="Filter by name, title, or skill..." oninput="renderDirectory()" />
+        </div>
+        <div id="directory-grid" class="emp-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EMPLOYEE SELF-SERVICE PORTAL -->
+    <section id="tab-portal" class="tab-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h2>Employee Self-Service &amp; Transparency Portal</h2>
+            <p class="muted">Every employee can inspect what SkillBridge inferred, view exact sources, correct errors, and discover growth projects.</p>
+          </div>
+          <div class="field inline-field">
+            <label for="portal-emp-select">Viewing as:</label>
+            <select id="portal-emp-select" onchange="renderPortal()"></select>
+          </div>
+        </div>
+
+        <div class="pledge-banner">
+          <strong>No-Surveillance Guarantee:</strong> SkillBridge never reads private chats, emails, or activity trackers. Skills come strictly from declared project histories, certifications, and self-verified entries.
+        </div>
+
+        <div id="portal-content" class="mt-16"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: LIVE METRICS & ETHICS -->
+    <section id="tab-metrics" class="tab-panel">
+      <div class="card">
+        <div class="card-header-row">
+          <div>
+            <h2>Live Benchmark Results &amp; Responsible AI Audit</h2>
+            <p class="muted">Measured live against 20 hand-labelled CV snippets and 10 multi-role test projects (never hardcoded).</p>
+          </div>
+          <button class="btn-primary" onclick="loadMetrics()">Re-Run Benchmarks</button>
+        </div>
+        <div id="metrics-output" class="mt-16"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
