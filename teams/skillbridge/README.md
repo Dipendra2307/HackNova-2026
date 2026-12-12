@@ -1,8 +1,8 @@
 # SkillBridge
 
 **Track:** Human Capital Exchange
-**Team:** SkillBridge
-**Members:** <Add your team member names & roles>
+**Team:** SkillBridge (Solo)
+**Members:** Dipendra Singh Rathore (Full Stack & AI)
 
 ## What it does
 
