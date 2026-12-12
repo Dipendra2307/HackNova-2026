@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-secondary-200;
+  }
+  body {
+    @apply bg-secondary-50 text-secondary-900 font-sans antialiased;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+  }
+  .btn-secondary {
+    @apply btn bg-secondary-100 text-secondary-700 hover:bg-secondary-200 focus:ring-secondary-500;
+  }
+  .btn-danger {
+    @apply btn bg-danger-500 text-white hover:bg-danger-600 focus:ring-danger-500;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-secondary-600 hover:bg-secondary-100 focus:ring-secondary-500;
+  }
+  .btn-sm {
+    @apply px-3 py-1.5 text-sm;
+  }
+  .btn-lg {
+    @apply px-6 py-3 text-base;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 rounded-lg border border-secondary-300 bg-white text-secondary-900 placeholder-secondary-400 focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all duration-200;
+  }
+  .input-sm {
+    @apply px-2.5 py-1.5 text-sm;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-secondary-200 shadow-sm;
+  }
+  .card-hover {
+    @apply card hover:shadow-md hover:border-secondary-300 transition-shadow duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-700;
+  }
+  .badge-success {
+    @apply badge bg-success-100 text-success-600;
+  }
+  .badge-warning {
+    @apply badge bg-warning-100 text-warning-600;
+  }
+  .badge-danger {
+    @apply badge bg-danger-100 text-danger-600;
+  }
+  .badge-secondary {
+    @apply badge bg-secondary-100 text-secondary-600;
+  }
+
+  .table-container {
+    @apply overflow-x-auto rounded-lg border border-secondary-200;
+  }
+  .table {
+    @apply w-full text-sm text-left;
+  }
+  .table th {
+    @apply px-4 py-3 bg-secondary-50 text-secondary-600 font-semibold uppercase tracking-wider;
+  }
+  .table td {
+    @apply px-4 py-3 border-t border-secondary-100;
+  }
+  .table tbody tr {
+    @apply hover:bg-secondary-50 transition-colors;
+  }
+
+  .skill-tag {
+    @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-100 text-secondary-700;
+  }
+  .skill-tag-high {
+    @apply skill-tag bg-primary-100 text-primary-700;
+  }
+  .skill-tag-medium {
+    @apply skill-tag bg-warning-100 text-warning-700;
+  }
+  .skill-tag-low {
+    @apply skill-tag bg-secondary-100 text-secondary-600;
+  }
+
+  .progress-bar {
+    @apply h-2 bg-secondary-200 rounded-full overflow-hidden;
+  }
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-lg text-secondary-600 hover:bg-secondary-100 hover:text-secondary-900 transition-colors font-medium;
+  }
+  .sidebar-link-active {
+    @apply sidebar-link bg-primary-50 text-primary-700 font-semibold;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme('colors.secondary.300') transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme('colors.secondary.300');
+    border-radius: 3px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background-color: theme('colors.secondary.400');
+  }
+}
