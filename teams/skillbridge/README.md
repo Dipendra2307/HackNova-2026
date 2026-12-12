@@ -10,6 +10,7 @@ SkillBridge is an evidence-backed internal skills intelligence platform for grow
 
 ## Demo
 
+- **Live interactive demo:** https://dipendra2307.github.io/HackNova-2026/
 - Run locally: `python server.py` and open `http://127.0.0.1:8000`
 - Click **"Run Nimbus Retail Demo (p001)"** on the Project Staffing tab to execute the complete 6-step Nimbus Retail demand-forecasting scenario end to end.
 
